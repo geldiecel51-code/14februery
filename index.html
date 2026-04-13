@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>14 Şubat Sevgililer Günü</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #1a0a12, #2d0f1a, #1a0a12);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-romantic {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-script {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    /* Floating Hearts */
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+    }
+
+    .heart-particle {
+      position: absolute;
+      bottom: -50px;
+      animation: float-up linear forwards;
+      opacity: 0;
+    }
+
+    @keyframes float-up {
+      0% {
+        transform: translateY(0) scale(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      90% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .video-background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(20, 5, 15, 0.4), rgba(20, 5, 15, 0.7));
+      z-index: 1;
+    }
+
+    .gradient-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(190, 24, 93, 0.1));
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 20px;
+      max-width: 900px;
+    }
+
+    .sparkle {
+      width: 32px;
+      height: 32px;
+      color: #fbbf24;
+      margin: 0 auto 16px;
+      animation: sparkle 1.5s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    .hero-title {
+      font-size: clamp(4rem, 15vw, 9rem);
+      background: linear-gradient(135deg, #f472b6, #ec4899, #be185d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+      animation: fade-in-up 0.8s ease-out 0.2s both;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      color: rgba(244, 114, 182, 0.9);
+      margin-bottom: 32px;
+      animation: fade-in-up 0.8s ease-out 0.4s both;
+    }
+
+    .hero-hearts {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      animation: fade-in-up 0.8s ease-out 0.6s both;
+    }
+
+    .heart-icon {
+      width: 32px;
+      height: 32px;
+      color: #ef4444;
+      fill: #ef4444;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .heart-icon:nth-child(2) {
+      width: 40px;
+      height: 40px;
+      animation-delay: 0.2s;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ec4899, #be185d);
+      color: white;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      margin-top: 48px;
+      animation: fade-in-up 0.8s ease-out 0.8s both, glow 2s ease-in-out infinite;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(236, 72, 153, 0.4);
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(236, 72, 153, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(236, 72, 153, 0.8); }
+    }
+
+    /* Scroll Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      animation: fade-in 1s ease-out 1.2s both;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .scroll-mouse {
+      width: 24px;
+      height: 40px;
+      border: 2px solid rgba(244, 114, 182, 0.5);
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      padding-top: 8px;
+    }
+
+    .scroll-dot {
+      width: 6px;
+      height: 6px;
+      background: #f472b6;
+      border-radius: 50%;
+      animation: scroll-bounce 1.5s infinite;
+    }
+
+    @keyframes scroll-bounce {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(12px); opacity: 0.5; }
+    }
+
+    /* Message Section */
+    .section {
+      padding: 80px 20px;
+      position: relative;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 48px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(244, 114, 182, 0.3), transparent);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      color: #f472b6;
+      margin: 0 auto 16px;
+    }
+
+    .section-title {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      background: linear-gradient(135deg, #f472b6, #ec4899, #be185d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .message-text {
+      font-size: 1.25rem;
+      line-height: 2;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: pre-line;
+    }
+
+    /* Gallery Section */
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .gallery-header p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 1.25rem;
+      margin-top: 8px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.4s, box-shadow 0.4s;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 20px 40px rgba(236, 72, 153, 0.3);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -50px;
+      right: 0;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(239, 68, 68, 0.8);
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      background: rgba(0, 0, 0, 0.5);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(236, 72, 153, 0.8);
+    }
+
+    .lightbox-prev {
+      left: -60px;
+    }
+
+    .lightbox-next {
+      right: -60px;
+    }
+
+    @media (max-width: 768px) {
+      .lightbox-prev {
+        left: 10px;
+      }
+      .lightbox-next {
+        right: 10px;
+      }
+    }
+
+    .lightbox-counter {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      color: white;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 48px 20px;
+      text-align: center;
+    }
+
+    .footer-hearts {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .footer-hearts svg {
+      color: #ef4444;
+      fill: #ef4444;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .footer-hearts svg:nth-child(2) {
+      width: 32px;
+      height: 32px;
+      animation-delay: 0.15s;
+    }
+
+    .footer-title {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #f472b6, #ec4899, #be185d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .footer-date {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.875rem;
+    }
+
+    /* Decorative hearts in cards */
+    .deco-heart {
+      position: absolute;
+      color: rgba(236, 72, 153, 0.15);
+      fill: rgba(236, 72, 153, 0.15);
+    }
+
+    .deco-heart.top-left {
+      top: 16px;
+      left: 16px;
+      width: 32px;
+      height: 32px;
+    }
+
+    .deco-heart.bottom-right {
+      bottom: 16px;
+      right: 16px;
+      width: 48px;
+      height: 48px;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1a0a12;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, #ec4899, #be185d);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(to bottom, #f472b6, #db2777);
+    }
+
+    /* Selection */
+    ::selection {
+      background: rgba(236, 72, 153, 0.4);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Hearts Container -->
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <!-- 
+      🎥 VIDEO EKLEME:
+      Video eklemek için aşağıdaki video etiketinin src attribute'unu değiştirin.
+      Örnek: src="videos/benim-video.mp4" veya src="https://site.com/video.mp4"
+    -->
+    <video class="video-background" autoplay muted loop playsinline>
+      <!-- <source src="video.mp4" type="video/mp4"> -->
+       <source src="foto/Savetik_1769786492.mp4" type="video/mp4">
+    </video>
+    
+    <!-- Video yoksa gradient arka plan gösterilir -->
+    <div class="gradient-bg"></div>
+    <div class="video-overlay" style="display: none;"></div>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+      <svg class="sparkle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+      
+      <h1 class="hero-title font-romantic">14 Şubat</h1>
+      <p class="hero-subtitle font-script">Sevgililer Günü</p>
+      
+      <div class="hero-hearts">
+        <svg class="heart-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span class="font-script" style="font-size: 1.25rem; color: rgba(255,255,255,0.7);">Seni Seviyorum</span>
+        <svg class="heart-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+
+      <button class="btn-primary" onclick="scrollToSection('gallery')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+        Anılarımız
+      </button>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Message Section -->
+  <section class="section" id="message">
+    <div class="container">
+      <div class="glass-card">
+        <svg class="deco-heart top-left" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="deco-heart bottom-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+
+        <div class="section-header">
+          <svg class="section-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+          <h2 class="section-title font-romantic">Sana Özel</h2>
+        </div>
+
+        <!-- 
+          💌 MESAJ DÜZENLEME:
+          Aşağıdaki metni kendi mesajınızla değiştirin.
+          <br> etiketi ile yeni satır ekleyebilirsiniz.
+        -->
+        <p class="message-text font-script">
+          Sevgiliim,<br><br>
+          14 Şubat Sevgililer Günü'nün tüm güzellikleri seninle birlikte anlam kazanıyor.<br>
+          Gözlerindeki ışıltı, gülümsemendeki sıcaklık, kalbimdeki tek adres sensin.<br><br>
+          Seninle geçen her an, hayatımın en değerli hazinesi.<br>
+          Seni çok seviyorum! ❤️
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section" id="gallery">
+    <div class="container" style="max-width: 1000px;">
+      <div class="gallery-header">
+        <h2 class="section-title font-romantic">Anılarımız</h2>
+        <p class="font-script">Birlikte geçirdiğimiz güzel anlar</p>
+      </div>
+
+      <!-- 
+        📸 FOTOĞRAF EKLEME:
+        Fotoğraf eklemek için aşağıdaki gallery-grid içine div.gallery-item ekleyin.
+        
+        Örnek:
+        <div class="gallery-item" onclick="openLightbox(0)">
+          <img src="fotolar/foto1.jpg" alt="Fotoğraf 1">
+        </div>
+        
+        Not: Her fotoğraf için farklı bir index numarası kullanın (0, 1, 2...)
+      -->
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" onclick="openLightbox(0)">
+          <img src="foto/foto1.jpg" alt="Fotoğraf 1">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(0)">
+          <img src="foto/foto2.jpg" alt="Fotoğraf 1">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(0)">
+          <img src="foto/foto3.jpg" alt="Fotoğraf 1">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(0)">
+          <img src="foto/foto4.jpg" alt="Fotoğraf 1">
+        </div>
+        <!-- Örnek fotoğraf yapısı (kopyalayıp kullanabilirsiniz): -->
+        <!--
+        <div class="gallery-item" onclick="openLightbox(0)">
+          <img src="fotolar/foto1.jpg" alt="Fotoğraf 1">
+        </div>
+        <div class="gallery-item" onclick="openLightbox(1)">
+          <img src="fotolar/foto2.jpg" alt="Fotoğraf 2">
+        </div>
+        -->
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <img src="" alt="" id="lightboxImg">
+      <button class="lightbox-nav lightbox-next" id="lightboxNext">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-hearts">
+      <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <svg width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </div>
+    <h3 class="footer-title font-romantic">Sonsuz Sevgiyle</h3>
+    <p class="footer-date">14 Şubat 2026</p>
+  </footer>
+
+  <script>
+    // ===== FLOATING HEARTS =====
+    function createFloatingHearts() {
+      const container = document.getElementById('heartsContainer');
+      
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart-particle';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        heart.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+        heart.querySelector('svg').style.width = (Math.random() * 20 + 15) + 'px';
+        heart.querySelector('svg').style.height = (Math.random() * 20 + 15) + 'px';
+        heart.querySelector('svg').style.color = 'rgba(236, 72, 153, 0.4)';
+        heart.querySelector('svg').style.fill = 'rgba(236, 72, 153, 0.4)';
+        container.appendChild(heart);
+      }
+    }
+    createFloatingHearts();
+
+    // Regenerate hearts periodically
+    setInterval(() => {
+      const container = document.getElementById('heartsContainer');
+      container.innerHTML = '';
+      createFloatingHearts();
+    }, 15000);
+
+    // ===== PHOTO GALLERY =====
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+
+    // Fotoğraf URL'lerini buraya ekleyin
+    // Örnek: const photos = ['fotolar/foto1.jpg', 'fotolar/foto2.jpg'];
+    const photos = [];
+
+    let currentPhotoIndex = 0;
+
+    function openLightbox(index) {
+      if (photos.length === 0) return;
+      currentPhotoIndex = index;
+      lightboxImg.src = photos[index];
+      lightboxCounter.textContent = `${index + 1} / ${photos.length}`;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function nextPhoto() {
+      if (photos.length === 0) return;
+      currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
+      lightboxImg.src = photos[currentPhotoIndex];
+      lightboxCounter.textContent = `${currentPhotoIndex + 1} / ${photos.length}`;
+    }
+
+    function prevPhoto() {
+      if (photos.length === 0) return;
+      currentPhotoIndex = (currentPhotoIndex - 1 + photos.length) % photos.length;
+      lightboxImg.src = photos[currentPhotoIndex];
+      lightboxCounter.textContent = `${currentPhotoIndex + 1} / ${photos.length}`;
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxNext.addEventListener('click', nextPhoto);
+    lightboxPrev.addEventListener('click', prevPhoto);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextPhoto();
+      if (e.key === 'ArrowLeft') prevPhoto();
+    });
+
+    // ===== UTILITIES =====
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
